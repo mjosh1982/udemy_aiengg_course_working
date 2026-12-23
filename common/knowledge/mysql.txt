@@ -1,0 +1,5 @@
+MYSQL is a relational database management system.
+
+It stores structured data in tables with rows and columns, and allows for complex queries using SQL (Structured Query Language).
+
+SQL is used to query and manipulate the data in the database.

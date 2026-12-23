@@ -1,0 +1,101 @@
+PYTHON: QUICK NOTES
+===================
+
+THE ONE-LINE PITCH
+------------------
+Python is a high-level, interpreted, dynamically typed language that trades
+raw speed for readability and speed of development. It is the Swiss Army
+knife that sits on top of fast C/Java/Rust engines: you write the glue, and
+they do the heavy lifting. Spark (PySpark), NumPy and pandas all work this way.
+
+
+CORE IDEAS
+----------
+- Everything is an object. Numbers, functions and classes are all objects,
+  so you can pass any of them around.
+- Dynamic typing. No type declarations; a variable is just a label pointing
+  at an object. Type hints (def f(x: int) -> str) add optional checking via
+  tools like mypy.
+- Indentation is syntax. Blocks are defined by whitespace, not braces.
+- Interpreted, bytecode-compiled. CPython compiles to bytecode and runs it on
+  a VM. Slower than Java for CPU-bound work.
+- The GIL. In CPython, only one thread executes Python bytecode at a time.
+  CPU-bound work: use multiprocessing. I/O-bound work: use threads or asyncio.
+  (Free-threaded builds are arriving in newer versions but are not yet the
+  default everywhere.)
+
+
+BUILT-IN DATA STRUCTURES
+------------------------
+list    [1, 2, 3]      Ordered, mutable
+tuple   (1, 2)         Ordered, immutable
+dict    {"a": 1}       Hash map, insertion-ordered
+set     {1, 2, 3}      Unique items, fast lookup
+
+
+THE "PYTHONIC" TOOLKIT
+----------------------
+
+# Comprehensions: build collections in one line
+squares = [x**2 for x in range(10) if x % 2 == 0]
+
+# Generators: lazy, memory-friendly (useful for big files)
+def read_lines(path):
+    with open(path) as f:       # context manager closes the file for you
+        for line in f:
+            yield line.strip()
+
+# Decorators: wrap a function with extra behavior
+import time
+def timed(fn):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = fn(*args, **kwargs)
+        print(f"{fn.__name__} took {time.time() - start:.2f}s")
+        return result
+    return wrapper
+
+@timed
+def crunch(n):
+    return sum(range(n))
+
+# f-strings, unpacking, dataclasses
+from dataclasses import dataclass
+
+@dataclass
+class Trade:
+    id: int
+    amount: float
+
+name, *rest = ["a", "b", "c"]
+print(f"{name=}, {rest=}")
+
+
+MENTAL MODEL FOR A JAVA DEVELOPER
+---------------------------------
+- A module is just a .py file. A package is a folder with modules.
+- No checked exceptions, no "new". Duck typing replaces many interfaces:
+  "if it quacks, it's a duck."
+- self is explicit. __init__ is the constructor. __dunder__ methods
+  (__str__, __len__) hook into built-in behavior.
+- Functions are first-class, so lambdas, map/filter and closures come
+  naturally.
+
+
+ECOSYSTEM MAP
+-------------
+Data:       pandas, NumPy, Polars, PySpark
+ML/AI:      scikit-learn, PyTorch, TensorFlow, LangChain
+Web/APIs:   FastAPI, Flask, Django
+Tooling:    venv or uv (environments), pip/poetry (packages),
+            pytest (testing), ruff/black (lint and format)
+
+
+GOTCHAS WORTH REMEMBERING
+-------------------------
+1. Mutable default arguments: def f(x=[]) shares one list across all calls.
+   Use x=None instead.
+2. "is" vs "==": "is" checks identity, "==" checks value.
+3. Late-binding closures in loops can surprise you.
+4. Slow loops: pure Python loops are slow. Vectorize with NumPy/pandas or
+   push the work into Spark.

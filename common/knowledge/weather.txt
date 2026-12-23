@@ -1,0 +1,3 @@
+Weather forecasting predicts future atmospheric conditions.
+
+it uses temperature, humidity, wind speed, and pressure.

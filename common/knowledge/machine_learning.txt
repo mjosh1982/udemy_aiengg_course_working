@@ -1,0 +1,5 @@
+Machine Learning is branch of Artificial Intelligence (AI).
+
+It enables computers to learn from data and make predictions or decisions without being explicitly programmed.
+
+Machine Learning algorithms can be broadly categorized into supervised learning, unsupervised learning, and reinforcement learning.
