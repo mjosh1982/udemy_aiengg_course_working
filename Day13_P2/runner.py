@@ -3,7 +3,6 @@ from dotenv import load_dotenv
 import os
 import asyncio
 
-
 from mcp_manager import (
     create_tool_registry,
     close_servers
@@ -16,7 +15,7 @@ from loop import run_agent_loop
 servers = [
     "time-mcp-server/server.py",
     "weather-mcp-server/server.py"
-    
+
 ]
 
 load_dotenv()
@@ -28,7 +27,6 @@ client = OpenAI(
 
 
 def format_answer(state):
-
     prompt = f"""
 The user asked:
 
@@ -64,20 +62,19 @@ Do not mention tools.
 
 async def main():
     clients, tool_registry = (
-    await create_tool_registry(
-        servers
-    )
+        await create_tool_registry(
+            servers
+        )
     )
 
-    #client = await connect()
+    # client = await connect()
 
-    #tools = await discover_tools(client)
+    # tools = await discover_tools(client)
 
     tools = [
-    entry["tool"]
-    for entry in tool_registry.values()
+        entry["tool"]
+        for entry in tool_registry.values()
     ]
-
 
     print()
     print("Available Tools")
@@ -89,14 +86,13 @@ async def main():
     user_request = input("\nUser : ")
 
     state = await run_agent_loop(
-    user_request,
-    planner,
-    execute_action,
-    format_answer,
-    tools,
-    tool_registry
+        user_request,
+        planner,
+        execute_action,
+        format_answer,
+        tools,
+        tool_registry
     )
-
 
     print()
     print("Final Answer:")

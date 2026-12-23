@@ -27,7 +27,7 @@ Description:
 {tool.description}
 
 Input Schema:
-{tool.inputSchema}
+{tool.input_schema}
 
 ----------------------------
 """
