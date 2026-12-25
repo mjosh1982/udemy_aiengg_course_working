@@ -7,9 +7,9 @@ from Day08.mcp_client import (
     disconnect,
     discover_tools
 )
-from agent.planner import planner
-from agent.executor import execute_action
-from agent.loop import run_agent_loop
+from planner import planner
+from executor import execute_action
+from loop import run_agent_loop
 from answer import format_answer
 
 load_dotenv()

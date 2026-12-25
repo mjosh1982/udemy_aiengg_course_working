@@ -1,4 +1,4 @@
-from agent.state import (create_state, record_observation, next_step, add_action, can_continue, finish, add_tasks,
+from state import (create_state, record_observation, next_step, add_action, can_continue, finish, add_tasks,
                          add_result, complete_task)
 
 from task_planner import decompose_task
