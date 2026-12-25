@@ -28,6 +28,7 @@ def get_weather(city: str):
         "Weather data not available."
     )
 
+
 @mcp.resource("weather://cities")
 def available_cities():
     """
@@ -36,9 +37,25 @@ def available_cities():
     return list(WEATHER_DATA.keys())
 
 
+@mcp.prompt()
+def weather_report(city: str):
+    return f"""
+    Create a concise weather report
+    for {city}.
+    Include:
+    1. Current weather
+    2. Temperature
+    3. A short recommendation
+    """
+
+
 if __name__ == "__main__":
     print(
         "Starting Weather MCP Server..."
     )
 
-    mcp.run()
+    mcp.run(
+        transport="http",
+        host="127.0.0.1",
+        port=8000
+    )
